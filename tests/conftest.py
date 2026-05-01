@@ -56,3 +56,17 @@ def user_token(client):
     )
  
     return res.get_json()["token"]
+
+def test_admin_token_is_admin(client, admin_token):
+    res = client.get(
+        "/api/v1.0/users",
+        headers={"Authorization": f"Bearer {admin_token}"}
+    )
+    assert res.status_code == 200
+
+def test_user_token_is_not_admin(client, user_token):
+    res = client.get(
+        "/api/v1.0/users",
+        headers={"Authorization": f"Bearer {user_token}"}
+    )
+    assert res.status_code == 403

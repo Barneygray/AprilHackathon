@@ -53,3 +53,33 @@ def test_login_invalid_password(client):
     )
  
     assert res.status_code == 401
+
+def test_login_nonexistent_user(client):
+    res = client.post(
+        "/auth/login",
+        data={
+            "username": "ghost",
+            "password": "password"
+        }
+    )
+    assert res.status_code == 401
+
+def test_register_missing_fields(client):
+    res = client.post(
+        "/auth/register",
+        data={
+            "username": "incomplete"
+        }
+    )
+    assert res.status_code == 400
+
+def test_register_invalid_admin_value(client):
+    res = client.post(
+        "/auth/register",
+        data={
+            "username": "badadmin",
+            "password": "password",
+            "admin": "yes"
+        }
+    )
+    assert res.status_code == 400
